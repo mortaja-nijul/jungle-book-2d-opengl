@@ -16,7 +16,7 @@ Mowgli walks, Baloo follows, birds fly and rain falls. Every shape is made by co
 
 ---
 
-<p align="center"><img src="docs/day.png" width="85%" alt="Day: a smiling sun, mountains, trees, Baloo the bear and Mowgli"></p>
+<p align="center"><img src="docs/day.png" width="85%" alt="Day: a sun, mountains, trees, Baloo the bear, Mowgli and a river with a reflected tree"></p>
 
 | Rain | Night |
 |---|---|
@@ -39,9 +39,10 @@ A mini project for computer graphics. The aim was to use the classic drawing alg
 
 | Algorithm | Function | Where you see it |
 |---|---|---|
-| DDA line | `ddaLine` | Rain, vines and the glow of fireflies |
+| DDA line | `ddaLine` | Rain, vines, river ripples and the glow of fireflies |
 | Bresenham line | `bresenhamLine` | Tree trunks, sun rays, bird wings, arms and legs |
-| Midpoint circle | `midpointCircle` | Sun, moon, clouds, tree tops, flowers and faces |
+| Filled circle, line by line | `midpointCircle(…, true)` | Sun, moon, clouds, tree tops, flowers and faces |
+| Midpoint circle outline | `midpointCircle(…, false)` | Written and ready. The scene uses only filled circles |
 
 ## Transformations
 
@@ -76,7 +77,6 @@ g++ main.cpp -o jungle_book -lGL -lGLU -lglut -lm
 
 ## Known limits
 
-- The river and the tree's reflection are drawn, but the ground is painted over them, so you cannot see them yet.
 - The window is made for 900 × 600.
 
 ## Author
