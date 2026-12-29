@@ -1,44 +1,88 @@
-# The Jungle Book — 2D Computer Graphics Project
+<div align="center">
 
-An interactive 2D animated scene inspired by *The Jungle Book*, written in C++ using OpenGL and GLUT. This project demonstrates foundational rasterization algorithms, 2D affine transformations, and real-time frame animation without relying on external sprite assets.
+# The Jungle Book in 2D
 
-## Features
+**A moving jungle drawn entirely by code**
 
-### Scene & Animation
-* **Characters:** Mowgli walks continuously across the jungle floor with swinging limbs while Baloo the Bear waddles behind him.
-* **Dynamic Environment:** Birds flap across the sky, clouds drift overhead, flowers spin in place, and trees gently pulse.
-* **Day / Night Cycle:** Toggle between a bright gradient daytime sky with a smiling sun and an indigo night sky featuring a crescent moon, stars, and twinkling fireflies.
-* **Weather System:** Toggleable rainfall rendered with diagonal rain streaks.
+Mowgli walks, Baloo follows, birds fly and rain falls. Every shape is made by code in C++ and OpenGL. There is not one picture file in the scene.
 
-### Rasterization Algorithms Implemented
-* **DDA Line Algorithm (`ddaLine`):** Used for rain streaks, hanging jungle vines, river ripples, and firefly glow halos.
-* **Bresenham’s Line Algorithm (`bresenhamLine`):** Used for tree trunks, the ground horizon, sun rays, bird wings, and character limbs.
-* **Midpoint Circle Algorithm (`midpointCircle`):** Used for both outline and scanline-filled circles, including the sun, crescent moon, clouds, tree canopies, flower petals, and character heads/bodies.
+<a href="https://nijul.vercel.app"><img src="https://img.shields.io/badge/Portfolio-16181B?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"></a>
 
-### 2D Geometric Transformations
-* **Translation:** Continuous horizontal movement for Mowgli, Baloo, birds, clouds, and the sun's arc.
-* **Rotation:** Continuous spinning animation for the 6-petal jungle flowers.
-* **Scaling:** Subtle pulsing effect applied to the trees, plus size variation across the forest.
-* **Reflection:** X-axis reflection (`glScalef(1.0f, -1.0f, 1.0f)`) used to render a tree's reflection on the river surface.
-* **Shear:** Custom transformation matrix applied along the X-axis to simulate wind swaying the grass blades.
+<img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++">
+<img src="https://img.shields.io/badge/OpenGL-4B7A94?style=for-the-badge&logo=opengl&logoColor=white" alt="OpenGL">
+<img src="https://img.shields.io/badge/GLUT-334155?style=for-the-badge" alt="GLUT">
+
+</div>
+
+---
+
+<p align="center"><img src="docs/day.png" width="85%" alt="Day: a sun, mountains, trees, Baloo the bear, Mowgli and a river with a reflected tree"></p>
+
+| Rain | Night |
+|---|---|
+| ![The same jungle in the rain](docs/rain.png) | ![Night with a crescent moon, stars and fireflies](docs/night.png) |
+
+## About
+
+A mini project for computer graphics. The aim was to use the classic drawing algorithms in one living scene instead of in separate exercises.
 
 ## Controls
 
-| Key | Action |
-| :--- | :--- |
-| **`R`** | Toggle rain on/off |
-| **`N`** | Toggle Day / Night mode |
-| **`+`** | Increase animation speed (up to `4.0x`) |
-| **`-`** | Decrease animation speed (down to `0.5x`) |
-| **`ESC`** | Exit the application |
+| Key | What it does |
+|---|---|
+| `R` | Rain on or off |
+| `N` | Day or night |
+| `+` / `-` | Faster or slower, from 0.5 to 4 times |
+| `Esc` | Close |
 
-## Build & Run
+## Algorithms
 
-### Prerequisites
-* A C++ compiler (`g++` or `clang++`)
-* OpenGL and GLUT / FreeGLUT development libraries
+| Algorithm | Function | Where you see it |
+|---|---|---|
+| DDA line | `ddaLine` | Rain, vines, river ripples and the glow of fireflies |
+| Bresenham line | `bresenhamLine` | Tree trunks, sun rays, bird wings, arms and legs |
+| Filled circle, line by line | `midpointCircle(…, true)` | Sun, moon, clouds, tree tops, flowers and faces |
+| Midpoint circle outline | `midpointCircle(…, false)` | Written and ready. The scene uses only filled circles |
 
-### macOS
+## Transformations
+
+| | |
+|---|---|
+| **Translation** | Mowgli, Baloo, the birds, the clouds and the sun move across the sky and ground |
+| **Rotation** | The flowers turn |
+| **Scaling** | The trees grow and shrink a little |
+| **Shear** | The grass bends in the wind |
+| **Reflection** | A tree upside down in the river |
+
+## Run locally
+
+Everything is in one file, [`main.cpp`](main.cpp).
+
+**macOS**
+
 ```bash
-g++ jungle_book_mac.cpp -o jungle_book -DGL_SILENCE_DEPRECATION -framework OpenGL -framework GLUT -lm
+g++ main.cpp -o jungle_book -DGL_SILENCE_DEPRECATION -framework OpenGL -framework GLUT -lm
 ./jungle_book
+```
+
+**Linux** (Ubuntu or Debian)
+
+```bash
+sudo apt install g++ freeglut3-dev
+g++ main.cpp -o jungle_book -lGL -lGLU -lglut -lm
+./jungle_book
+```
+
+**Windows:** use MinGW with FreeGLUT and link `-lfreeglut -lopengl32 -lglu32`.
+
+## Known limits
+
+- The window is made for 900 × 600.
+
+## Author
+
+**Khandokar Mortaja Nijul**, Computer Science and Engineering, Daffodil International University
+
+[Portfolio](https://nijul.vercel.app) · [GitHub](https://github.com/mortaja-nijul) · [LinkedIn](https://www.linkedin.com/in/mortaja-nijul-9a5a9b1ba)
+
+The characters come from *The Jungle Book* by Rudyard Kipling (1894). The drawings here are my own.
