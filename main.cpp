@@ -30,22 +30,22 @@
  *    - Rain mode with DDA rain streaks
  *
  *  Compile & Run (macOS):
- *    g++ jungle_book_mac.cpp -o jungle_book \
+ *    g++ main.cpp -o jungle_book \
  *        -framework OpenGL -framework GLUT -lm
  *    ./jungle_book
  *
  *  NOTE: If you see deprecation warnings on macOS 10.14+, they are harmless.
  *        The -DGL_SILENCE_DEPRECATION flag silences them:
- *    g++ jungle_book_mac.cpp -o jungle_book \
+ *    g++ main.cpp -o jungle_book \
  *        -DGL_SILENCE_DEPRECATION \
  *        -framework OpenGL -framework GLUT -lm
  *
  *  Compile & Run (Linux):
- *    g++ jungle_book_mac.cpp -o jungle_book -lGL -lGLU -lglut -lm
+ *    g++ main.cpp -o jungle_book -lGL -lGLU -lglut -lm
  *    ./jungle_book
  *
  *  Compile & Run (Windows with MinGW + freeglut):
- *    g++ jungle_book_mac.cpp -o jungle_book.exe -lfreeglut -lopengl32 -lglu32 -lm
+ *    g++ main.cpp -o jungle_book.exe -lfreeglut -lopengl32 -lglu32 -lm
  *    jungle_book.exe
  *
  *  CONTROLS:
@@ -148,6 +148,7 @@ void midpointCircle(int cx, int cy, int r, bool fill = false)
 {
     if (fill) {
         // filled via horizontal scan lines
+        glLineWidth(2.0f);   // no gaps between the lines when the circle is scaled up
         for (int dy = -r; dy <= r; ++dy) {
             int dx = (int)sqrt((double)(r*r - dy*dy));
             glBegin(GL_LINES);
@@ -155,6 +156,7 @@ void midpointCircle(int cx, int cy, int r, bool fill = false)
             glVertex2i(cx + dx, cy + dy);
             glEnd();
         }
+        glLineWidth(1.0f);
         return;
     }
     int x = 0, y = r, p = 1 - r;
@@ -673,11 +675,11 @@ void display()
     drawCloud( cloudOff + 100.0f, 185.0f);
     drawCloud( cloudOff + 350.0f, 230.0f);
 
-    // ── River & reflection ───────────────────────────────────
-    drawRiver();
-
     // ── Ground ──────────────────────────────────────────────
     drawGround();
+
+    // ── River & reflection ───────────────────────────────────
+    drawRiver();
 
     // ── Trees (various scales and positions) ─────────────────
     float treePulse = 1.0f + 0.02f * sinf(gTime * 0.08f);  // gentle scale pulse
