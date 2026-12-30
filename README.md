@@ -86,3 +86,7 @@ g++ main.cpp -o jungle_book -lGL -lGLU -lglut -lm
 [Portfolio](https://nijul.vercel.app) · [GitHub](https://github.com/mortaja-nijul) · [LinkedIn](https://www.linkedin.com/in/mortaja-nijul-9a5a9b1ba)
 
 The characters come from *The Jungle Book* by Rudyard Kipling (1894). The drawings here are my own.
+
+## License
+
+[MIT](LICENSE) © 2026 Khandokar Mortaja Nijul
